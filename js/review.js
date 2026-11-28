@@ -17,8 +17,8 @@
 //                decida queda guardado (`categorized_by = 'user'`) y no vuelve
 //                a preguntar.
 //
-// Por qué existe: Mercado Pago llamó "Monto retirado Lap" a sacar dinero de un
-// fondo propio, la app no lo conocía, y $25,000 salieron como ingreso. Ningún
+// Por qué existe: Mercado Pago llamó "Monto retirado Viaje" a sacar dinero de un
+// fondo propio, la app no lo conocía, y salió como ingreso. Ningún
 // parser puede conocer todas las frases de todos los bancos; lo que sí se puede
 // es no dejar pasar en silencio un ingreso grande que no se reconoce.
 // ===========================================================================

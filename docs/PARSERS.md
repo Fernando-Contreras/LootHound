@@ -204,7 +204,7 @@ gasto, ingreso o traspaso. Reglas, en orden:
 1. Cajita, retiro de efectivo y pago de tu tarjeta → traspaso, siempre.
 2. **Tu nombre** en la descripción → traspaso. Se exigen *todas* las palabras de
    tu nombre (el último apellido puede venir cortado): un hermano con tus mismos
-   apellidos NO eres tú. Los apodos ("JuanFer Nu") se registran en *Reglas → Tus
+   apellidos NO eres tú. Los apodos ("MarAl Nu") se registran en *Reglas → Tus
    nombres*.
 3. Envío a una plataforma de inversión (GBM, eToro, Bitso...) → traspaso.
 4. Mencionar tu otra cartera ("Mercado Pago", "Nu") **sin tu nombre** → traspaso

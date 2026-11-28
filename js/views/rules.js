@@ -61,7 +61,7 @@ function identityCard(state, actions) {
       'nuevo, sino tu mismo dinero cambiando de lugar. Escribe tu nombre completo ' +
       '(se exigen todas sus palabras, así un familiar con tus mismos apellidos no ' +
       'cuenta como tú) y, si tus otras cuentas aparecen con un apodo, agrégalo ' +
-      'también (por ejemplo "JuanFer Nu").'),
+      'también (por ejemplo "MarAl Nu").'),
 
     names.length
       ? el('div', { class: 'chips' }, names.map((n) => el('span', { class: 'chip' },

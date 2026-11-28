@@ -33,7 +33,7 @@
 name: Latido de Supabase
 
 on:
-  # HORARIO APAGADO desde 2026-10-07. Juan usa LootHound 1-2 veces al mes y lo
+  # HORARIO APAGADO desde 2026-10-07. El dueno usa LootHound 1-2 veces al mes y lo
   # pausa/restaura a mano para respetar el tope de 2 proyectos gratis; con el
   # proyecto pausado, este robot sólo fallaba cada 2 días y mandaba correos.
   # Para reactivarlo (p. ej. si se sube a Pro o se define SUPABASE_DB_URL),

@@ -3,16 +3,16 @@
 //
 // Formato real:
 //
-//   Entradas: $ 24,050.30
-//   Saldo inicial: $ 7,117.59    Saldo final: $ 17,782.25
-//   Salidas: $ -13,385.64
+//   Entradas: $ 12,000.00
+//   Saldo inicial: $ 3,000.00    Saldo final: $ 5,000.00
+//   Salidas: $ -10,000.00
 //
 //   Fecha       Descripción              ID de la operación   Valor      Saldo
-//   03-08-2026  Ganancia                 1747722125793        $ 9.70     $ 19,256.23
-//   02-08-2026  Transferencia enviada JuanFer Nu  171781865146 $ -8,000.00 $ 19,246.53
+//   03-08-2026  Ganancia                 1000000000001        $ 9.70     $ 5,010.00
+//   02-08-2026  Transferencia enviada MarAl Nu  100000000002 $ -8,000.00 $ 5,000.30
 //
-//               Transferencia enviada Juan          ← la descripción se parte
-//   11-08-2026                          173330789324 $ -1,500.00 $ 17,777.18
+//               Transferencia enviada Mario         ← la descripción se parte
+//   11-08-2026                          100000000003 $ -1,500.00 $ 3,500.30
 //               Alberto Reyes Duarte          ← en varios renglones
 //
 // LO IMPORTANTE:

@@ -397,9 +397,9 @@ group('transferencias entre cuentas propias (identity.js)', () => {
 
   // Aunque el nombre no aparezca, si nombra otra cartera tuya también cuenta
   eq('transferencia a otra cartera propia',
-    c('Transferencia enviada JuanFer Nu', 'out').kind, 'transfer');
+    c('Transferencia enviada MarAl Nu', 'out').kind, 'transfer');
   eq('razón: cuenta propia',
-    c('Transferencia enviada JuanFer Nu', 'out').reason, 'cuenta-propia');
+    c('Transferencia enviada MarAl Nu', 'out').reason, 'cuenta-propia');
 
   // Conceptos internos por definición
   eq('pago de tarjeta', c('PAGO TARJETA DE CREDITO CUENTA: BMOV', 'out').reason, 'pago-tarjeta');
@@ -700,9 +700,9 @@ group('un movimiento ya guardado nunca se reimporta, aunque haya cambiado', () =
 });
 
 group('traspasos "por revisar" se confirman con su pareja', () => {
-  const por = (over = {}) => ({ account_id: 'deb', occurred_on: '2026-09-30', amount: 9093.56,
+  const por = (over = {}) => ({ account_id: 'deb', occurred_on: '2026-09-30', amount: 4321.50,
     kind: 'transfer', needs_review: true, ...over });
-  const pareja = (over = {}) => ({ account_id: 'mp', occurred_on: '2026-09-30', amount: 9093.56,
+  const pareja = (over = {}) => ({ account_id: 'mp', occurred_on: '2026-09-30', amount: 4321.50,
     kind: 'transfer', description: 'Transferencia enviada Mario Alberto Reyes Duarte', ...over });
 
   let l = [por()];
@@ -751,14 +751,14 @@ group('qué es "tuyo" y qué es otra persona', () => {
     id.mentionsHolder('FARMACIA REYES', YO), false);
 
   // Apodos
-  eq('el apodo "JuanFer Nu" se puede registrar',
-    id.mentionsHolder('Transferencia enviada JuanFer Nu', ['JuanFer Nu']), true);
+  eq('el apodo "MarAl Nu" se puede registrar',
+    id.mentionsHolder('Transferencia enviada MarAl Nu', ['MarAl Nu']), true);
   eq('un apodo demasiado corto se ignora (coincidiría con todo)',
     id.mentionsHolder('Pago a Nu Bank cliente', ['Nu']), false);
 
   // Fondos propios de Mercado Pago: sacar o meter dinero ahí no es ingreso ni gasto.
-  eq('"Monto retirado Lap" no es ingreso', c('Monto retirado Lap', 'in').kind, 'transfer');
-  eq('"Monto depositado Lap" no es gasto', c('Monto depositado Lap', 'out').kind, 'transfer');
+  eq('"Monto retirado Viaje" no es ingreso', c('Monto retirado Viaje', 'in').kind, 'transfer');
+  eq('"Monto depositado Viaje" no es gasto', c('Monto depositado Viaje', 'out').kind, 'transfer');
   eq('pero los rendimientos del fondo sí son ingreso', c('Ganancias', 'in').kind, 'income');
   eq('y un monto de otra cosa no se confunde', c('Monto cobrado por la tienda', 'in').kind, 'income');
 
@@ -845,14 +845,14 @@ group('BBVA débito: años, fechas pegadas y contraparte', () => {
 
   // Un SPEI de otra persona a través de tu mismo banco NO es traspaso propio.
   const tercero = bbvaDebito.parse(armar('DEL 01/09/2026 AL 30/09/2026', [
-    fila('11/SEP', '11/SEP', 'SPEI RECIBIDO NUBANK', '2,380.00', 'abono'),
+    fila('11/SEP', '11/SEP', 'SPEI RECIBIDO NUBANK', '1,500.00', 'abono'),
     cont('ROBERTO PEREZ LOPEZ'),
   ]), { holderNames: ['Mario Alberto Reyes Duarte'] });
   eq('SPEI de un tercero es ingreso', tercero.transactions[0].kind, 'income');
 
   // Sin nombre: se asume tuyo pero se marca.
   const anonimo = bbvaDebito.parse(armar('DEL 01/09/2026 AL 30/09/2026', [
-    fila('30/SEP', '30/SEP', 'SPEI RECIBIDO Mercado Pago', '9,093.56', 'abono'),
+    fila('30/SEP', '30/SEP', 'SPEI RECIBIDO Mercado Pago', '4,321.50', 'abono'),
   ]), { holderNames: ['Mario Alberto Reyes Duarte'] });
   eq('sin nombre: traspaso', anonimo.transactions[0].kind, 'transfer');
   eq('sin nombre: se marca para revisar', anonimo.transactions[0].needs_review, true);
@@ -1252,8 +1252,8 @@ group('la app detecta sola lo que huele mal', () => {
 
   // --- lo dudoso: ingresos grandes que no se reconocen -----------------
   const datos = [
-    tx('lap', '2026-10-16', 25000, 'Monto retirado Fondo', { account_id: 'MP' }),       // desconocido
-    tx('nom', '2026-10-14', 24000, 'PAGO DE NOMINA', { category_id: 'c-sueldo', categorized_by: 'rule' }),
+    tx('fondo', '2026-10-16', 6000, 'Monto retirado Fondo', { account_id: 'MP' }),       // desconocido
+    tx('nom', '2026-10-14', 12000, 'PAGO DE NOMINA', { category_id: 'c-sueldo', categorized_by: 'rule' }),
     tx('gan', '2026-10-15', 5000, 'Ganancias', { category_id: 'c-rend' }),               // rendimiento: se explica solo
     tx('chico', '2026-10-15', 300, 'Algo chico'),                                         // abajo del umbral
     tx('ok', '2026-10-10', 3000, 'Pago de un amigo', { categorized_by: 'user', category_id: 'c-otros' }), // ya confirmado
@@ -1263,15 +1263,15 @@ group('la app detecta sola lo que huele mal', () => {
     tx('mismo2', '2026-10-21', 4000, 'Otro', { account_id: 'MP', kind: 'expense' }),     // misma cuenta: NO es pareja
   ];
   const items = inv_review.reviewItems({ transactions: datos, categoryMap });
-  eq('sólo salen los dudosos', items.map((i) => i.tx.id).sort(), ['lap', 'mismo', 'rec']);
-  eq('del más reciente al más viejo', items.map((i) => i.tx.id), ['mismo', 'rec', 'lap']);
+  eq('sólo salen los dudosos', items.map((i) => i.tx.id).sort(), ['fondo', 'mismo', 'rec']);
+  eq('del más reciente al más viejo', items.map((i) => i.tx.id), ['mismo', 'rec', 'fondo']);
   eq('con otra mitad en otra cuenta, lo dice',
     items.find((i) => i.tx.id === 'rec').reason, 'pareja');
   eq('…y sabe cuál es',
     items.find((i) => i.tx.id === 'rec').pair.id, 'env');
   eq('la otra mitad en la MISMA cuenta no cuenta como pareja',
     items.find((i) => i.tx.id === 'mismo').reason, 'desconocido');
-  eq('un ingreso grande sin explicación se pregunta', items.find((i) => i.tx.id === 'lap').reason, 'desconocido');
+  eq('un ingreso grande sin explicación se pregunta', items.find((i) => i.tx.id === 'fondo').reason, 'desconocido');
   eq('pareja fuera de ±3 días no cuenta',
     inv_review.reviewItems({ transactions: [
       tx('a', '2026-10-20', 9000, 'X', { account_id: 'MP' }),
@@ -1283,8 +1283,8 @@ group('la app detecta sola lo que huele mal', () => {
     tx('g-par', '2026-10-05', 7000, 'SPEI enviado', { kind: 'expense', account_id: 'BBVA' }),     // entró lo mismo a otra cuenta
     tx('g-par-in', '2026-10-06', 7000, 'Transferencia recibida', { account_id: 'MP', category_id: 'c-sin' }),
     tx('g-renta', '2026-10-05', 8500, 'RENTA', { kind: 'expense', account_id: 'BBVA' }),          // gasto grande normal: sin pareja
-    tx('g-nom', '2026-10-14', 24000, 'PAGO DE NOMINA', { account_id: 'BBVA', category_id: 'c-sueldo' }),
-    tx('g-igual', '2026-10-13', 24000, 'Compra grande', { kind: 'expense', account_id: 'MP' }),   // coincide con una NÓMINA: no se toma como pareja
+    tx('g-nom', '2026-10-14', 12000, 'PAGO DE NOMINA', { account_id: 'BBVA', category_id: 'c-sueldo' }),
+    tx('g-igual', '2026-10-13', 12000, 'Compra grande', { kind: 'expense', account_id: 'MP' }),   // coincide con una NÓMINA: no se toma como pareja
     tx('g-chico', '2026-10-05', 90, 'Cafe', { kind: 'expense', account_id: 'BBVA' }),
     tx('g-man', '2026-10-05', 3000, 'Efectivo', { kind: 'expense', account_id: 'EF', source: 'manual' }),
     tx('g-man-in', '2026-10-05', 3000, 'Otra cosa', { account_id: 'MP', categorized_by: 'user', category_id: 'c-otros' }), // ingreso ya confirmado: no es pareja
@@ -1311,14 +1311,14 @@ group('la app detecta sola lo que huele mal', () => {
 
   // la misma regla en el importador
   eq('importar: ingreso grande desconocido se marca',
-    typeof inv_review.unknownIncomeNote(tx('n', '2026-10-01', 25000, 'Monto retirado Fondo')), 'string');
-  eq('importar: nómina no se marca', inv_review.unknownIncomeNote(tx('n', '2026-10-01', 25000, 'PAGO DE NOMINA')), null);
-  eq('importar: un gasto no se marca', inv_review.unknownIncomeNote(tx('n', '2026-10-01', 25000, 'X', { kind: 'expense' })), null);
+    typeof inv_review.unknownIncomeNote(tx('n', '2026-10-01', 6000, 'Monto retirado Fondo')), 'string');
+  eq('importar: nómina no se marca', inv_review.unknownIncomeNote(tx('n', '2026-10-01', 6000, 'PAGO DE NOMINA')), null);
+  eq('importar: un gasto no se marca', inv_review.unknownIncomeNote(tx('n', '2026-10-01', 6000, 'X', { kind: 'expense' })), null);
 
   // --- lo obvio: se corrige en silencio ---------------------------------
   const sucios = [
-    tx('s1', '2026-10-12', 2380, 'SPEI RECIBIDO', { category_id: 'c-transf', categorized_by: 'rule' }),
-    tx('s2', '2026-09-14', 17000, '14/SEP PAGO DE NOMINA 1'),                       // sin categoría → Sueldo
+    tx('s1', '2026-10-05', 1500, 'SPEI RECIBIDO', { category_id: 'c-transf', categorized_by: 'rule' }),
+    tx('s2', '2026-09-14', 10000, '14/SEP PAGO DE NOMINA 1'),                       // sin categoría → Sueldo
     tx('s3', '2026-09-15', 80, 'Ganancias'),                                          // → Rendimientos
     tx('s4', '2026-09-16', 50, 'Cosa', { category_id: 'c-comida' }),                  // categoría de gasto
     tx('b1', '2026-09-17', 99, 'Bien', { category_id: 'c-otros' }),                   // ya está bien

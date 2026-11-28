@@ -25,7 +25,7 @@ const STOPWORDS = new Set(['DE', 'DEL', 'LA', 'LAS', 'LOS', 'Y', 'E']);
  * Compara por apellidos + nombre en cualquier orden, sin acentos, porque cada
  * banco escribe el nombre distinto:
  *   "MARIO ALBERTO REYES DUARTE"  /  "Mario Alberto Reyes Duarte"
- *   "JuanFer Nu"  ← este NO se detecta por nombre; cae por la regla 2.
+ *   "MarAl Nu"  ← este NO se detecta por nombre; cae por la regla 2.
  *
  * @param {string} text
  * @param {string[]} holderNames  nombres del titular (y alias)
@@ -38,7 +38,7 @@ export function mentionsHolder(text, holderNames = []) {
 
   for (const name of holderNames) {
     // Palabras de relleno fuera ("de la"), pero se conservan las cortas con
-    // sentido: el apodo "JuanFer Nu" tiene que poder registrarse.
+    // sentido: el apodo "MarAl Nu" tiene que poder registrarse.
     const parts = normalizeDescription(name).split(' ')
       .filter((w) => w.length >= 2 && !STOPWORDS.has(w));
     // Un nombre demasiado corto ("Nu", "Ana") coincidiría con cualquier cosa.
@@ -81,8 +81,8 @@ export const INTERNAL_CONCEPTS = {
   cashWithdrawal: /retiro\s+sin\s+tarjeta|retiro\s+en\s+cajero|disposici[oó]n\s+de\s+efectivo|retiro\s+de\s+efectivo|cajero\s+autom/i,
   // apartados / cajitas: el dinero ni siquiera sale de la cuenta.
   // Mercado Pago llama a lo mismo "Monto retirado/depositado <fondo>" (ej.
-  // "Monto retirado Lap"): sacar dinero de un fondo propio a tu saldo NO es un
-  // ingreso. Sin esto, un retiro de $25k de un fondo salía como sueldo extra.
+  // "Monto retirado Viaje"): sacar dinero de un fondo propio a tu saldo NO es un
+  // ingreso. Sin esto, un retiro grande de un fondo salía como sueldo extra.
   pocket: /(dep[oó]sito\s+en|retiro\s+de)\s+cajita|apartado|\bmonto\s+(retirado|depositado|reservado)\b/i,
   // mandar dinero a (o recibirlo de) una plataforma de inversión: sigue siendo
   // tuyo, sólo cambió de lugar. Contarlo como gasto inflaría el mes por lo que
