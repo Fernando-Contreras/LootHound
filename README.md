@@ -5,6 +5,8 @@ app extrae los movimientos **sin que el archivo salga de tu dispositivo**.
 
 Vanilla JS + Supabase. Sin build, sin frameworks, sin backend propio.
 
+En vivo: <https://loothound.dogstarapps.com/>
+
 ---
 
 ## Por qué existe
